@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CivicSignal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Local Government Visibility</p>
+          <h1>See what matters in your ZIP code before the next meeting does.</h1>
+          <p class="hero-text">
+            CivicSignal gives residents a starting point for understanding local
+            government activity, pressure points, and public-interest topics in
+            one place.
+          </p>
+        </div>
+
+        <section class="launch-panel" aria-labelledby="launch-title">
+          <div class="panel-top">
+            <p class="panel-kicker">Start here</p>
+            <h2 id="launch-title">Choose your location and topic</h2>
+          </div>
+
+          <form id="topic-form" class="topic-form">
+            <label class="field">
+              <span>ZIP code</span>
+              <input
+                id="zip-code"
+                name="zip-code"
+                type="text"
+                inputmode="numeric"
+                maxlength="5"
+                placeholder="94103"
+                aria-describedby="zip-help"
+                required
+              />
+            </label>
+            <p id="zip-help" class="field-help">
+              Use any 5-digit U.S. ZIP code to center the dashboard.
+            </p>
+
+            <label class="field">
+              <span>Topic</span>
+              <select id="topic-select" name="topic-select" required>
+                <option value="">Select a topic</option>
+                <option value="housing">Housing and zoning</option>
+                <option value="transportation">Roads and public transportation</option>
+                <option value="schools">Schools and youth programs</option>
+                <option value="public-safety">Public safety and emergency response</option>
+                <option value="budget">City budget and spending</option>
+                <option value="parks">Parks and public spaces</option>
+                <option value="water">Water, utilities, and infrastructure</option>
+                <option value="development">Development and permitting</option>
+                <option value="health">Public health and social services</option>
+                <option value="environment">Climate resilience and environment</option>
+                <option value="business">Small business and local economy</option>
+                <option value="elections">Elections and civic participation</option>
+              </select>
+            </label>
+
+            <button type="submit" class="submit-button">Explore local government</button>
+            <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </header>
+
+      <main id="results" class="results hidden" aria-live="polite">
+        <section class="results-header">
+          <div>
+            <p class="section-label">Snapshot</p>
+            <h2 id="results-title">Government topic overview</h2>
+          </div>
+          <p id="results-subtitle" class="results-subtitle"></p>
+        </section>
+
+        <section class="overview-grid">
+          <article class="info-card accent-card">
+            <p class="card-label">Current focus</p>
+            <h3 id="focus-title">Topic analysis</h3>
+            <p id="focus-summary"></p>
+          </article>
+
+          <article class="info-card">
+            <p class="card-label">Why this matters</p>
+            <ul id="why-list" class="insight-list"></ul>
+          </article>
+
+          <article class="info-card">
+            <p class="card-label">What to watch</p>
+            <ul id="watch-list" class="insight-list"></ul>
+          </article>
+        </section>
+
+        <section class="detail-grid">
+          <article class="detail-panel">
+            <p class="card-label">Likely local stakeholders</p>
+            <ul id="stakeholder-list" class="chip-list"></ul>
+          </article>
+
+          <article class="detail-panel">
+            <p class="card-label">Useful next steps</p>
+            <ol id="next-steps" class="next-steps"></ol>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
